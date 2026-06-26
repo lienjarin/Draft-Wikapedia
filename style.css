@@ -2379,3 +2379,1282 @@ select.form-control {
   font-size: .9375rem;
   margin-top: 4px;
 }
+
+/* ── LOGO STYLES ── */
+.logo-image {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo-image {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.auth-logo {
+  height: 50px;
+  width: auto;
+  display: block;
+  margin: 0 auto 16px auto;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-logo::after {
+  display: none;
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.footer-logo::after {
+  display: none;
+}
+
+.auth-modal-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 8px;
+}
+
+.auth-modal-header p {
+  color: var(--text-muted);
+  font-size: .9375rem;
+  margin-top: 4px;
+}
+
+/* ── WORDLE GAME & LEADERBOARD ── */
+.game-container {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  margin: 40px 0 48px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.wordle-wrapper {
+  width: 100%;
+}
+
+.wordle-game {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-border);
+}
+
+.game-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.game-title i {
+  color: var(--warm-red);
+  margin-right: 8px;
+}
+
+.game-subtitle {
+  font-size: .8125rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.wordle-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 280px;
+  margin: 0 auto 12px;
+}
+
+.wordle-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--gray-light);
+  border: 2px solid #D1D5DB;
+  border-radius: var(--radius-sm);
+  transition: all .2s;
+}
+
+.wordle-cell.correct {
+  background: #6AAA64;
+  border-color: #6AAA64;
+  color: white;
+}
+
+.wordle-cell.present {
+  background: #C9B458;
+  border-color: #C9B458;
+  color: white;
+}
+
+.wordle-cell.absent {
+  background: #787C7E;
+  border-color: #787C7E;
+  color: white;
+}
+
+.wordle-cell.filled {
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.wordle-cell.animating {
+  animation: wordlePop 0.15s ease;
+}
+
+@keyframes wordlePop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.wordle-message {
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 600;
+  min-height: 28px;
+  margin-bottom: 12px;
+}
+
+.wordle-message.success {
+  color: #6AAA64;
+}
+
+.wordle-message.error {
+  color: var(--warm-red);
+}
+
+.wordle-input-area {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.wordle-input {
+  padding: 8px 14px;
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-align: center;
+  width: 160px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  transition: border-color .15s;
+}
+
+.wordle-input:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, .2);
+}
+
+.wordle-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wordle-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: .8125rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.wordle-stats strong {
+  color: var(--navy);
+}
+
+#wordleResetBtn {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ── LEADERBOARD ── */
+.leaderboard-wrapper {
+  min-width: 0;
+}
+
+.leaderboard {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.leaderboard-title i {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.leaderboard-subtitle {
+  font-size: .75rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.leaderboard-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.leaderboard-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 30px 10px;
+}
+
+.leaderboard-empty i {
+  font-size: 2rem;
+  color: var(--gray-border);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.leaderboard-empty p {
+  font-size: .875rem;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  transition: background .15s;
+}
+
+.leaderboard-item:hover {
+  background: var(--gray-light);
+}
+
+.leaderboard-rank {
+  font-weight: 800;
+  color: var(--text-muted);
+  min-width: 28px;
+  font-size: .8125rem;
+}
+
+.leaderboard-rank.gold {
+  color: #F5A623;
+}
+.leaderboard-rank.silver {
+  color: #B0B8C4;
+}
+.leaderboard-rank.bronze {
+  color: #CD7F32;
+}
+
+.leaderboard-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: .875rem;
+  color: var(--navy);
+}
+
+.leaderboard-score {
+  font-weight: 700;
+  font-size: .8125rem;
+  color: var(--warm-red);
+  background: #FDF3EA;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.leaderboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-border);
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+
+.leaderboard-count {
+  font-weight: 600;
+}
+
+.leaderboard-update i {
+  margin-right: 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .game-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .leaderboard-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  
+  .leaderboard-list {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wordle-grid {
+    max-width: 220px;
+  }
+  
+  .wordle-cell {
+    font-size: 1.125rem;
+  }
+  
+  .wordle-input {
+    width: 120px;
+    font-size: .875rem;
+  }
+  
+  .wordle-stats {
+    gap: 12px;
+    font-size: .7rem;
+  }
+  
+  .wordle-game {
+    padding: 16px;
+  }
+  
+  .leaderboard {
+    padding: 16px;
+  }
+}
+
+/* ── LOGO STYLES ── */
+.logo-image {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo-image {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.auth-logo {
+  height: 50px;
+  width: auto;
+  display: block;
+  margin: 0 auto 16px auto;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-logo::after {
+  display: none;
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.footer-logo::after {
+  display: none;
+}
+
+.auth-modal-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 8px;
+}
+
+.auth-modal-header p {
+  color: var(--text-muted);
+  font-size: .9375rem;
+  margin-top: 4px;
+}
+
+/* ── WORDLE GAME & LEADERBOARD ── */
+.game-section-wrapper {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 2px solid var(--gray-border);
+}
+
+.game-container {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.wordle-wrapper {
+  width: 100%;
+}
+
+.wordle-game {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-border);
+}
+
+.game-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.game-title i {
+  color: var(--warm-red);
+  margin-right: 8px;
+}
+
+.game-subtitle {
+  font-size: .8125rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.wordle-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 280px;
+  margin: 0 auto 12px;
+}
+
+.wordle-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--gray-light);
+  border: 2px solid #D1D5DB;
+  border-radius: var(--radius-sm);
+  transition: all .2s;
+}
+
+.wordle-cell.correct {
+  background: #6AAA64;
+  border-color: #6AAA64;
+  color: white;
+}
+
+.wordle-cell.present {
+  background: #C9B458;
+  border-color: #C9B458;
+  color: white;
+}
+
+.wordle-cell.absent {
+  background: #787C7E;
+  border-color: #787C7E;
+  color: white;
+}
+
+.wordle-cell.filled {
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.wordle-cell.animating {
+  animation: wordlePop 0.15s ease;
+}
+
+@keyframes wordlePop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.wordle-message {
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 600;
+  min-height: 28px;
+  margin-bottom: 12px;
+}
+
+.wordle-message.success {
+  color: #6AAA64;
+}
+
+.wordle-message.error {
+  color: var(--warm-red);
+}
+
+.wordle-input-area {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.wordle-input {
+  padding: 8px 14px;
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-align: center;
+  width: 160px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  transition: border-color .15s;
+}
+
+.wordle-input:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, .2);
+}
+
+.wordle-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wordle-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: .8125rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.wordle-stats strong {
+  color: var(--navy);
+}
+
+#wordleResetBtn {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ── LEADERBOARD ── */
+.leaderboard-wrapper {
+  min-width: 0;
+}
+
+.leaderboard {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.leaderboard-title i {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.leaderboard-subtitle {
+  font-size: .75rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.leaderboard-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.leaderboard-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 30px 10px;
+}
+
+.leaderboard-empty i {
+  font-size: 2rem;
+  color: var(--gray-border);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.leaderboard-empty p {
+  font-size: .875rem;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  transition: background .15s;
+}
+
+.leaderboard-item:hover {
+  background: var(--gray-light);
+}
+
+.leaderboard-rank {
+  font-weight: 800;
+  color: var(--text-muted);
+  min-width: 28px;
+  font-size: .8125rem;
+}
+
+.leaderboard-rank.gold {
+  color: #F5A623;
+}
+.leaderboard-rank.silver {
+  color: #B0B8C4;
+}
+.leaderboard-rank.bronze {
+  color: #CD7F32;
+}
+
+.leaderboard-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: .875rem;
+  color: var(--navy);
+}
+
+.leaderboard-score {
+  font-weight: 700;
+  font-size: .8125rem;
+  color: var(--warm-red);
+  background: #FDF3EA;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.leaderboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-border);
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+
+.leaderboard-count {
+  font-weight: 600;
+}
+
+.leaderboard-update i {
+  margin-right: 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .game-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .leaderboard-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  
+  .leaderboard-list {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .wordle-grid {
+    max-width: 220px;
+  }
+  
+  .wordle-cell {
+    font-size: 1.125rem;
+  }
+  
+  .wordle-input {
+    width: 120px;
+    font-size: .875rem;
+  }
+  
+  .wordle-stats {
+    gap: 12px;
+    font-size: .7rem;
+  }
+  
+  .wordle-game {
+    padding: 16px;
+  }
+  
+  .leaderboard {
+    padding: 16px;
+  }
+}
+
+/* ── LOGO STYLES ── */
+.logo-image {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo-image {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.auth-logo {
+  height: 50px;
+  width: auto;
+  display: block;
+  margin: 0 auto 16px auto;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-logo::after {
+  display: none;
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.footer-logo::after {
+  display: none;
+}
+
+.auth-modal-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-modal-header h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-top: 8px;
+}
+
+.auth-modal-header p {
+  color: var(--text-muted);
+  font-size: .9375rem;
+  margin-top: 4px;
+}
+
+/* ── WORD OF THE DAY ── */
+.word-of-day {
+  background: linear-gradient(135deg, #FFFBEB, #FDF3EA);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 24px 32px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.word-of-day-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  flex-shrink: 0;
+}
+
+.word-of-day-badge i {
+  font-size: .875rem;
+}
+
+.word-of-day-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.word-of-day-word {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: .02em;
+  line-height: 1;
+}
+
+.word-of-day-details {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .875rem;
+  color: var(--text-muted);
+}
+
+.word-of-day-language {
+  font-weight: 700;
+  color: var(--warm-red);
+  text-transform: uppercase;
+  font-size: .75rem;
+  letter-spacing: .05em;
+}
+
+.word-of-day-separator {
+  color: var(--text-light);
+}
+
+.word-of-day-meaning {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.word-of-day-example {
+  font-size: .875rem;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 4px 14px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-border);
+}
+
+.word-of-day-btn {
+  flex-shrink: 0;
+}
+
+/* ── WORDLE GAME & LEADERBOARD ── */
+.game-section-wrapper {
+  margin-top: 20px;
+  padding-top: 0;
+}
+
+.game-container {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.wordle-wrapper {
+  width: 100%;
+}
+
+.wordle-game {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-border);
+}
+
+.game-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.game-title i {
+  color: var(--warm-red);
+  margin-right: 8px;
+}
+
+.game-subtitle {
+  font-size: .8125rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.wordle-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 280px;
+  margin: 0 auto 12px;
+}
+
+.wordle-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: var(--gray-light);
+  border: 2px solid #D1D5DB;
+  border-radius: var(--radius-sm);
+  transition: all .2s;
+}
+
+.wordle-cell.correct {
+  background: #6AAA64;
+  border-color: #6AAA64;
+  color: white;
+}
+
+.wordle-cell.present {
+  background: #C9B458;
+  border-color: #C9B458;
+  color: white;
+}
+
+.wordle-cell.absent {
+  background: #787C7E;
+  border-color: #787C7E;
+  color: white;
+}
+
+.wordle-cell.filled {
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.wordle-cell.animating {
+  animation: wordlePop 0.15s ease;
+}
+
+@keyframes wordlePop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.wordle-message {
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 600;
+  min-height: 28px;
+  margin-bottom: 12px;
+}
+
+.wordle-message.success {
+  color: #6AAA64;
+}
+
+.wordle-message.error {
+  color: var(--warm-red);
+}
+
+.wordle-input-area {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.wordle-input {
+  padding: 8px 14px;
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-align: center;
+  width: 160px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  transition: border-color .15s;
+}
+
+.wordle-input:focus {
+  border-color: var(--gold);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212, 163, 115, .2);
+}
+
+.wordle-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wordle-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: .8125rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.wordle-stats strong {
+  color: var(--navy);
+}
+
+#wordleResetBtn {
+  display: block;
+  margin: 0 auto;
+}
+
+/* ── LEADERBOARD ── */
+.leaderboard-wrapper {
+  min-width: 0;
+}
+
+.leaderboard {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gray-border);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.leaderboard-title {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.leaderboard-title i {
+  color: var(--gold);
+  margin-right: 8px;
+}
+
+.leaderboard-subtitle {
+  font-size: .75rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.leaderboard-list {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+.leaderboard-empty {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 30px 10px;
+}
+
+.leaderboard-empty i {
+  font-size: 2rem;
+  color: var(--gray-border);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.leaderboard-empty p {
+  font-size: .875rem;
+}
+
+.leaderboard-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  transition: background .15s;
+}
+
+.leaderboard-item:hover {
+  background: var(--gray-light);
+}
+
+.leaderboard-rank {
+  font-weight: 800;
+  color: var(--text-muted);
+  min-width: 28px;
+  font-size: .8125rem;
+}
+
+.leaderboard-rank.gold {
+  color: #F5A623;
+}
+.leaderboard-rank.silver {
+  color: #B0B8C4;
+}
+.leaderboard-rank.bronze {
+  color: #CD7F32;
+}
+
+.leaderboard-name {
+  flex: 1;
+  font-weight: 600;
+  font-size: .875rem;
+  color: var(--navy);
+}
+
+.leaderboard-score {
+  font-weight: 700;
+  font-size: .8125rem;
+  color: var(--warm-red);
+  background: #FDF3EA;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.leaderboard-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-border);
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+
+.leaderboard-count {
+  font-weight: 600;
+}
+
+.leaderboard-update i {
+  margin-right: 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .game-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .leaderboard-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  
+  .leaderboard-list {
+    max-height: 200px;
+  }
+  
+  .word-of-day {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  
+  .word-of-day-content {
+    justify-content: center;
+  }
+  
+  .word-of-day-word {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .wordle-grid {
+    max-width: 220px;
+  }
+  
+  .wordle-cell {
+    font-size: 1.125rem;
+  }
+  
+  .wordle-input {
+    width: 120px;
+    font-size: .875rem;
+  }
+  
+  .wordle-stats {
+    gap: 12px;
+    font-size: .7rem;
+  }
+  
+  .wordle-game {
+    padding: 16px;
+  }
+  
+  .leaderboard {
+    padding: 16px;
+  }
+  
+  .word-of-day {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .word-of-day-word {
+    font-size: 1.25rem;
+  }
+  
+  .word-of-day-example {
+    font-size: .8rem;
+    padding: 4px 10px;
+  }
+}
