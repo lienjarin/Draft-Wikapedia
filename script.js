@@ -1221,3 +1221,449 @@ function csvEscape(value) {
   `;
   document.head.appendChild(style);
 })();
+
+/* ──────────────────────────────────────────────────────────
+   WORDLE GAME + LEADERBOARD
+────────────────────────────────────────────────────────── */
+function initWordleGame() {
+  // ── Waray word list (5-letter words) ──
+  const wordList = [
+    'AGAD', 'ALAM', 'AMON', 'ANAK', 'ARAW',
+    'BATO', 'BULI', 'BUNO', 'DAGA', 'DAKO',
+    'DALA', 'DAMO', 'DARA', 'DATO', 'GABA',
+    'GATI', 'GIKI', 'GUMA', 'HABA', 'HAGO',
+    'HAKO', 'HALO', 'HARA', 'HILO', 'HUGI',
+    'HUMA', 'HUNI', 'ILIM', 'INDA', 'INGO',
+    'INUM', 'IRAS', 'IRAW', 'LABA', 'LAGO',
+    'LAKI', 'LALA', 'LAMI', 'LAMP', 'LANG',
+    'LAON', 'LATA', 'LATO', 'LIGO', 'LIMB',
+    'LIMI', 'LINA', 'LING', 'LIPI', 'LIST',
+    'LUGI', 'LUHA', 'LULA', 'LUNO', 'MATA',
+    'MULA', 'NAMA', 'NATO', 'NGAW', 'NGIP',
+    'NIPA', 'NIRI', 'NIST', 'PALA', 'PANG',
+    'PAPA', 'PARA', 'PATA', 'PILI', 'PING',
+    'PINO', 'PINT', 'PIRI', 'PITA', 'POKI',
+    'PULA', 'PULI', 'PUSA', 'RABA', 'RAHA',
+    'RATO', 'SABA', 'SAGA', 'SAGI', 'SAKO',
+    'SALA', 'SALI', 'SALO', 'SAMA', 'SANG',
+    'SAPA', 'SAPI', 'SARA', 'SARI', 'SARM',
+    'SASA', 'SATO', 'SIBO', 'SIKO', 'SILA',
+    'SING', 'SIPA', 'SIRA', 'SIST', 'SITI',
+    'SUBA', 'SUGA', 'SUK', 'SUNO', 'TAGA',
+    'TAGO', 'TAKI', 'TAKO', 'TALA', 'TALI',
+    'TAMA', 'TANA', 'TANG', 'TAPA', 'TAPU',
+    'TATA', 'TATI', 'TIKA', 'TIKI', 'TILA',
+    'TIMA', 'TING', 'TIRA', 'TIST', 'TUBI',
+    'TUKA', 'TUKI', 'TULA', 'TUNO', 'UNAY',
+    'UPAS', 'URAK', 'URAN', 'UTAS', 'UTIK',
+    'YUTA'
+  ];
+
+  // ── State ──
+  let currentWord = '';
+  let attempts = [];
+  let currentAttempt = '';
+  let gameOver = false;
+  let wins = parseInt(localStorage.getItem('wordle_wins') || '0');
+  let losses = parseInt(localStorage.getItem('wordle_losses') || '0');
+  let leaderboard = JSON.parse(localStorage.getItem('wordle_leaderboard') || '[]');
+
+  // ── DOM refs ──
+  const grid = document.getElementById('wordleGrid');
+  const input = document.getElementById('wordleInput');
+  const guessBtn = document.getElementById('wordleGuessBtn');
+  const resetBtn = document.getElementById('wordleResetBtn');
+  const message = document.getElementById('wordleMessage');
+  const attemptCount = document.getElementById('attemptCount');
+  const winCount = document.getElementById('winCount');
+  const lossCount = document.getElementById('lossCount');
+  const leaderboardList = document.getElementById('leaderboardList');
+  const playerCount = document.getElementById('playerCount');
+
+  // ── Initialize game ──
+  function initGame() {
+    currentWord = wordList[Math.floor(Math.random() * wordList.length)];
+    attempts = [];
+    currentAttempt = '';
+    gameOver = false;
+    input.disabled = false;
+    input.value = '';
+    guessBtn.disabled = false;
+    message.textContent = '';
+    message.className = 'wordle-message';
+    updateStats();
+    renderGrid();
+    renderLeaderboard();
+    input.focus();
+  }
+
+  // ── Render grid ──
+  function renderGrid() {
+    grid.innerHTML = '';
+    for (let row = 0; row < 6; row++) {
+      for (let col = 0; col < 5; col++) {
+        const cell = document.createElement('div');
+        cell.className = 'wordle-cell';
+        cell.dataset.row = row;
+        cell.dataset.col = col;
+
+        if (row < attempts.length) {
+          const word = attempts[row];
+          cell.textContent = word[col] || '';
+          const result = getLetterResult(word, currentWord, col);
+          if (result === 'correct') cell.classList.add('correct');
+          else if (result === 'present') cell.classList.add('present');
+          else if (result === 'absent') cell.classList.add('absent');
+          else cell.classList.add('filled');
+        } else if (row === attempts.length && col < currentAttempt.length) {
+          cell.textContent = currentAttempt[col] || '';
+          cell.classList.add('filled');
+        }
+
+        grid.appendChild(cell);
+      }
+    }
+  }
+
+  // ── Get letter result ──
+  function getLetterResult(guess, word, index) {
+    const letter = guess[index];
+    if (letter === word[index]) return 'correct';
+    if (word.includes(letter)) {
+      // Check if letter is already used correctly
+      const wordCount = word.split('').filter(l => l === letter).length;
+      const guessCount = guess.split('').filter(l => l === letter).length;
+      const correctCount = guess.split('').filter((l, i) => l === letter && l === word[i]).length;
+      if (guessCount > wordCount && correctCount === wordCount) return 'absent';
+      return 'present';
+    }
+    return 'absent';
+  }
+
+  // ── Make a guess ──
+  function makeGuess() {
+    if (gameOver) return;
+    const guess = input.value.toUpperCase().trim();
+    if (guess.length !== 5) {
+      message.textContent = 'Please enter exactly 5 letters!';
+      message.className = 'wordle-message error';
+      return;
+    }
+    if (!/^[A-Z]+$/.test(guess)) {
+      message.textContent = 'Only letters allowed!';
+      message.className = 'wordle-message error';
+      return;
+    }
+    if (attempts.length >= 6) {
+      message.textContent = 'No more attempts!';
+      message.className = 'wordle-message error';
+      return;
+    }
+
+    attempts.push(guess);
+    currentAttempt = '';
+    input.value = '';
+    renderGrid();
+
+    // Check win
+    if (guess === currentWord) {
+      gameOver = true;
+      input.disabled = true;
+      guessBtn.disabled = true;
+      message.textContent = `🎉 You got it in ${attempts.length} attempts!`;
+      message.className = 'wordle-message success';
+      wins++;
+      localStorage.setItem('wordle_wins', wins);
+      updateStats();
+      updateLeaderboard(wins);
+      return;
+    }
+
+    // Check loss
+    if (attempts.length >= 6) {
+      gameOver = true;
+      input.disabled = true;
+      guessBtn.disabled = true;
+      message.textContent = `😔 Game over! The word was "${currentWord}".`;
+      message.className = 'wordle-message error';
+      losses++;
+      localStorage.setItem('wordle_losses', losses);
+      updateStats();
+      return;
+    }
+
+    updateStats();
+    input.focus();
+  }
+
+  // ── Update stats ──
+  function updateStats() {
+    attemptCount.textContent = attempts.length;
+    winCount.textContent = wins;
+    lossCount.textContent = losses;
+  }
+
+  // ── Update leaderboard ──
+  function updateLeaderboard(score) {
+    const user = window.getCurrentUser ? window.getCurrentUser() : null;
+    if (!user) return;
+
+    const existing = leaderboard.find(p => p.name === user.name);
+    if (existing) {
+      existing.score = Math.max(existing.score, score);
+      existing.updated = Date.now();
+    } else {
+      leaderboard.push({
+        name: user.name,
+        score: score,
+        played: Date.now(),
+        updated: Date.now()
+      });
+    }
+
+    // Sort by score descending
+    leaderboard.sort((a, b) => b.score - a.score);
+    // Keep top 20
+    if (leaderboard.length > 20) leaderboard = leaderboard.slice(0, 20);
+    localStorage.setItem('wordle_leaderboard', JSON.stringify(leaderboard));
+    renderLeaderboard();
+  }
+
+  // ── Render leaderboard ──
+  function renderLeaderboard() {
+    if (!leaderboardList) return;
+
+    if (leaderboard.length === 0) {
+      leaderboardList.innerHTML = `
+        <div class="leaderboard-empty">
+          <i class="fas fa-users"></i>
+          <p>No players yet. Be the first!</p>
+        </div>
+      `;
+      playerCount.textContent = '0 players';
+      return;
+    }
+
+    let html = '';
+    leaderboard.forEach((player, index) => {
+      let rankClass = '';
+      if (index === 0) rankClass = 'gold';
+      else if (index === 1) rankClass = 'silver';
+      else if (index === 2) rankClass = 'bronze';
+
+      const rankIcon = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `#${index + 1}`;
+
+      html += `
+        <div class="leaderboard-item">
+          <span class="leaderboard-rank ${rankClass}">${rankIcon}</span>
+          <span class="leaderboard-name">${escapeHtml(player.name)}</span>
+          <span class="leaderboard-score">${player.score} wins</span>
+        </div>
+      `;
+    });
+
+    leaderboardList.innerHTML = html;
+    playerCount.textContent = `${leaderboard.length} players`;
+  }
+
+  // ── Event listeners ──
+  guessBtn.addEventListener('click', makeGuess);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') makeGuess();
+    // Auto-advance to uppercase
+    setTimeout(() => {
+      input.value = input.value.toUpperCase();
+    }, 10);
+  });
+
+  resetBtn.addEventListener('click', () => {
+    initGame();
+    // Update leaderboard with current user's score if logged in
+    const user = window.getCurrentUser ? window.getCurrentUser() : null;
+    if (user) {
+      const existing = leaderboard.find(p => p.name === user.name);
+      if (existing) {
+        const score = parseInt(localStorage.getItem('wordle_wins') || '0');
+        existing.score = Math.max(existing.score, score);
+        existing.updated = Date.now();
+        leaderboard.sort((a, b) => b.score - a.score);
+        localStorage.setItem('wordle_leaderboard', JSON.stringify(leaderboard));
+        renderLeaderboard();
+      }
+    }
+  });
+
+  // ── Start game ──
+  initGame();
+
+  // Expose for other functions
+  window.wordleGame = { initGame, renderLeaderboard };
+}
+
+/* ──────────────────────────────────────────────────────────
+   WORD OF THE DAY
+────────────────────────────────────────────────────────── */
+function initWordOfDay() {
+  const wordOfDayData = [
+    { word: 'Maupay', language: 'Waray', meaning: 'Good / Fine', example: '"Maupay nga aga" — Good morning' },
+    { word: 'Pamilya', language: 'Tagalog', meaning: 'Family', example: '"Mahal ko ang aking pamilya" — I love my family' },
+    { word: 'Kusina', language: 'Cebuano', meaning: 'Kitchen', example: '"Nasa kusina ako" — I am in the kitchen' },
+    { word: 'Bulig', language: 'Waray', meaning: 'Help', example: '"Kinahanglan ko hin bulig" — I need help' },
+    { word: 'Tubig', language: 'Tagalog', meaning: 'Water', example: '"Gusto ko ng tubig" — I want water' },
+    { word: 'Damo', language: 'Waray', meaning: 'Many / A lot', example: '"Damo nga salamat" — Many thanks' },
+    { word: 'Gugma', language: 'Cebuano', meaning: 'Love', example: '"Gugma ko ikaw" — I love you' },
+    { word: 'Puso', language: 'Tagalog', meaning: 'Heart', example: '"Ang puso ko" — My heart' },
+    { word: 'Balay', language: 'Waray', meaning: 'House', example: '"Balay namon" — Our house' },
+    { word: 'Higala', language: 'Cebuano', meaning: 'Friend', example: '"Ako nga higala" — My friend' },
+    { word: 'Salamat', language: 'Tagalog', meaning: 'Thank you', example: '"Salamat po" — Thank you' },
+    { word: 'Lumad', language: 'Cebuano', meaning: 'Native / Indigenous', example: '"Lumad nga tawo" — Native person' },
+    { word: 'Kalibutan', language: 'Cebuano', meaning: 'World', example: '"Ang kalibutan" — The world' },
+    { word: 'Mabuhay', language: 'Tagalog', meaning: 'Long live / Welcome', example: '"Mabuhay ang Pilipinas!" — Long live the Philippines!' },
+    { word: 'Tunay', language: 'Tagalog', meaning: 'True / Real', example: '"Tunay na pag-ibig" — True love' },
+  ];
+
+  // Select a random word for the day based on the date
+  const today = new Date();
+  const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+  const index = dayOfYear % wordOfDayData.length;
+  const wordData = wordOfDayData[index];
+
+  // Update DOM
+  document.getElementById('wordOfDayWord').textContent = wordData.word;
+  document.getElementById('wordOfDayMeaning').textContent = wordData.meaning;
+  document.getElementById('wordOfDayExample').textContent = wordData.example;
+
+  // Play button - simulate audio playback
+  document.getElementById('wordOfDayPlayBtn').addEventListener('click', function() {
+    const originalText = this.innerHTML;
+    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Playing...';
+    this.disabled = true;
+    
+    setTimeout(() => {
+      this.innerHTML = '<i class="fas fa-check"></i> Played!';
+      setTimeout(() => {
+        this.innerHTML = originalText;
+        this.disabled = false;
+      }, 1500);
+    }, 1200);
+  });
+}
+
+/* ──────────────────────────────────────────────────────────
+   WORD OF THE DAY — with Speech Synthesis
+────────────────────────────────────────────────────────── */
+function initWordOfDay() {
+  const wordOfDayData = [
+    { word: 'Maupay', language: 'Waray', meaning: 'Good / Fine', example: '"Maupay nga aga" — Good morning' },
+    { word: 'Pamilya', language: 'Tagalog', meaning: 'Family', example: '"Mahal ko ang aking pamilya" — I love my family' },
+    { word: 'Kusina', language: 'Cebuano', meaning: 'Kitchen', example: '"Nasa kusina ako" — I am in the kitchen' },
+    { word: 'Bulig', language: 'Waray', meaning: 'Help', example: '"Kinahanglan ko hin bulig" — I need help' },
+    { word: 'Tubig', language: 'Tagalog', meaning: 'Water', example: '"Gusto ko ng tubig" — I want water' },
+    { word: 'Damo', language: 'Waray', meaning: 'Many / A lot', example: '"Damo nga salamat" — Many thanks' },
+    { word: 'Gugma', language: 'Cebuano', meaning: 'Love', example: '"Gugma ko ikaw" — I love you' },
+    { word: 'Puso', language: 'Tagalog', meaning: 'Heart', example: '"Ang puso ko" — My heart' },
+    { word: 'Balay', language: 'Waray', meaning: 'House', example: '"Balay namon" — Our house' },
+    { word: 'Higala', language: 'Cebuano', meaning: 'Friend', example: '"Ako nga higala" — My friend' },
+    { word: 'Salamat', language: 'Tagalog', meaning: 'Thank you', example: '"Salamat po" — Thank you' },
+    { word: 'Lumad', language: 'Cebuano', meaning: 'Native / Indigenous', example: '"Lumad nga tawo" — Native person' },
+    { word: 'Kalibutan', language: 'Cebuano', meaning: 'World', example: '"Ang kalibutan" — The world' },
+    { word: 'Mabuhay', language: 'Tagalog', meaning: 'Long live / Welcome', example: '"Mabuhay ang Pilipinas!" — Long live the Philippines!' },
+    { word: 'Tunay', language: 'Tagalog', meaning: 'True / Real', example: '"Tunay na pag-ibig" — True love' },
+  ];
+
+  // Select a random word for the day based on the date
+  const today = new Date();
+  const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+  const index = dayOfYear % wordOfDayData.length;
+  const wordData = wordOfDayData[index];
+
+  // Update DOM
+  document.getElementById('wordOfDayWord').textContent = wordData.word;
+  document.getElementById('wordOfDayMeaning').textContent = wordData.meaning;
+  document.getElementById('wordOfDayExample').textContent = wordData.example;
+
+  // ── LISTEN BUTTON with Speech Synthesis ──
+  const playBtn = document.getElementById('wordOfDayPlayBtn');
+  
+  playBtn.addEventListener('click', function() {
+    // Check if speech synthesis is supported
+    if (!window.speechSynthesis) {
+      alert('Sorry, your browser does not support text-to-speech.');
+      return;
+    }
+
+    const originalText = this.innerHTML;
+    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Speaking...';
+    this.disabled = true;
+
+    // Create the speech utterance
+    const utterance = new SpeechSynthesisUtterance(wordData.word);
+    
+    // Try to set a Filipino/Tagalog voice if available
+    const voices = window.speechSynthesis.getVoices();
+    const filipinoVoice = voices.find(voice => 
+      voice.lang.includes('fil') || 
+      voice.lang.includes('tl') || 
+      voice.lang.includes('en-PH')
+    );
+    if (filipinoVoice) {
+      utterance.voice = filipinoVoice;
+    }
+    
+    // Set properties
+    utterance.lang = 'fil-PH'; // Filipino
+    utterance.rate = 0.9; // Slightly slower for clarity
+    utterance.pitch = 1.0;
+    utterance.volume = 1.0;
+
+    // When speaking starts
+    utterance.onstart = function() {
+      console.log('🔊 Speaking:', wordData.word);
+    };
+
+    // When speaking ends
+    utterance.onend = function() {
+      playBtn.innerHTML = '<i class="fas fa-check"></i> Played!';
+      playBtn.style.background = 'var(--teal)';
+      playBtn.style.color = 'white';
+      
+      setTimeout(() => {
+        playBtn.innerHTML = '<i class="fas fa-volume-up"></i> Listen';
+        playBtn.style.background = '';
+        playBtn.style.color = '';
+        playBtn.disabled = false;
+      }, 1500);
+    };
+
+    // On error
+    utterance.onerror = function(event) {
+      console.error('Speech error:', event);
+      playBtn.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Error';
+      setTimeout(() => {
+        playBtn.innerHTML = '<i class="fas fa-volume-up"></i> Listen';
+        playBtn.style.background = '';
+        playBtn.style.color = '';
+        playBtn.disabled = false;
+      }, 2000);
+    };
+
+    // Speak the word
+    window.speechSynthesis.speak(utterance);
+  });
+
+  // Preload voices (some browsers need this)
+  if (window.speechSynthesis) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = function() {
+      window.speechSynthesis.getVoices();
+    };
+  }
+}
+
+// ── Call in DOMContentLoaded ──
+// Add this line inside your DOMContentLoaded:
+// initWordOfDay();
+
+// ── Call in DOMContentLoaded ──
+// Add this line inside your DOMContentLoaded:
+// initWordleGame();
